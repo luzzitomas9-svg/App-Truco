@@ -1,5 +1,7 @@
 # Truco Saint Teresa
 
+**Descargar la app:** [última versión](https://github.com/luzzitomas9-svg/App-Truco/releases/latest) (bajá el archivo `.apk` y abrilo en el celular).
+
 Anotador de truco para Android, compartido entre amigos. Cada uno entra con su cuenta, se une a una
 **ronda** (grupo) con un código, y todos ven y cargan los mismos jugadores, equipos, partidas y
 estadísticas en tiempo real.
