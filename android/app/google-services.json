@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "826945859550",
+    "project_id": "truco-saint-teresa",
+    "storage_bucket": "truco-saint-teresa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:826945859550:android:a914dfdb9d28af92e0f74f",
+        "android_client_info": {
+          "package_name": "com.saintteresa.truco"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-IJpZsgK5pjqRjPqIcrkOejVHwBs0VBs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
