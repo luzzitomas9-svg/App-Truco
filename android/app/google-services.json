@@ -12,7 +12,20 @@
           "package_name": "com.saintteresa.truco"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "826945859550-pq0vaklnpghefqvvn7oa4u7uov002p9i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.saintteresa.truco",
+            "certificate_hash": "864e1ba9cc784c8b34f70326df88b7232db4364b"
+          }
+        },
+        {
+          "client_id": "826945859550-ar5ugc9hptqjj9cd1iq7qklqf7ujn5tn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyD-IJpZsgK5pjqRjPqIcrkOejVHwBs0VBs"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "826945859550-ar5ugc9hptqjj9cd1iq7qklqf7ujn5tn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
