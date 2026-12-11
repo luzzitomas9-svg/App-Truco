@@ -11,7 +11,12 @@ class Db {
   static final _fs = FirebaseFirestore.instance;
 
   static User get yo => FirebaseAuth.instance.currentUser!;
+
+  /// Nombre que cada uno eligió para mostrarse en la app.
+  static String? apodo;
+
   static String get miNombre {
+    if (apodo != null && apodo!.trim().isNotEmpty) return apodo!.trim();
     final u = yo;
     final n = u.displayName?.trim();
     if (n != null && n.isNotEmpty) return n.split(' ').first;
@@ -25,9 +30,39 @@ class Db {
   static CollectionReference<Map<String, dynamic>> _sub(String r, String c) =>
       ronda(r).collection(c);
 
-  static Stream<String?> rondaActual() => usuario(yo.uid)
-      .snapshots()
-      .map((d) => d.data()?['rondaActual'] as String?);
+  static Stream<Map<String, dynamic>> perfil() =>
+      usuario(yo.uid).snapshots().map((d) => d.data() ?? {});
+
+  /// Guarda el apodo y lo actualiza en todas las rondas donde juego.
+  static Future<void> guardarApodo(String nuevo) async {
+    nuevo = nuevo.trim();
+    apodo = nuevo;
+    await usuario(yo.uid).set({'apodo': nuevo}, SetOptions(merge: true));
+    final rondas = await _fs
+        .collection('rondas')
+        .where('miembros', arrayContains: yo.uid)
+        .get();
+    for (final r in rondas.docs) {
+      final mios = await _sub(r.id, 'jugadores')
+          .where('uid', isEqualTo: yo.uid)
+          .get();
+      for (final j in mios.docs) {
+        await j.reference.update({'nombre': nuevo});
+        final equipos = await _sub(r.id, 'equipos')
+            .where('jugadores', arrayContains: j.id)
+            .get();
+        for (final e in equipos.docs) {
+          final ids = List<String>.from(e.data()['jugadores'] ?? []);
+          final nombres = List<String>.from(e.data()['nombres'] ?? []);
+          final i = ids.indexOf(j.id);
+          if (i >= 0 && i < nombres.length) {
+            nombres[i] = nuevo;
+            await e.reference.update({'nombres': nombres});
+          }
+        }
+      }
+    }
+  }
 
   static Future<void> elegirRonda(String? id) =>
       usuario(yo.uid).set({'rondaActual': id, 'nombre': miNombre},

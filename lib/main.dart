@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/apodo.dart';
 import 'screens/ingresar.dart';
 import 'screens/rondas.dart';
 import 'screens/shell.dart';
@@ -37,13 +38,17 @@ class TrucoApp extends StatelessWidget {
 class _ElegirRonda extends StatelessWidget {
   const _ElegirRonda();
   @override
-  Widget build(BuildContext context) => StreamBuilder<String?>(
-        stream: Db.rondaActual(),
+  Widget build(BuildContext context) => StreamBuilder<Map<String, dynamic>>(
+        stream: Db.perfil(),
         builder: (context, snap) {
-          if (!snap.hasData && snap.connectionState == ConnectionState.waiting) {
-            return const _Cargando();
+          if (!snap.hasData) return const _Cargando();
+          final perfil = snap.data!;
+          Db.apodo = perfil['apodo'] as String?;
+          // La primera vez, cada uno elige cómo quiere que lo vean.
+          if (Db.apodo == null || Db.apodo!.trim().isEmpty) {
+            return const ApodoScreen();
           }
-          final id = snap.data;
+          final id = perfil['rondaActual'] as String?;
           if (id == null) return const RondasScreen();
           return Shell(key: ValueKey(id), rondaId: id);
         },

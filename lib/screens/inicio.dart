@@ -7,6 +7,7 @@ import '../services/db.dart';
 import '../theme.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ronda_scope.dart';
+import 'apodo.dart';
 
 void mostrarRonda(BuildContext context, Ronda r) {
   showModalBottomSheet(
@@ -40,6 +41,15 @@ void mostrarRonda(BuildContext context, Ronda r) {
               ),
             ]),
             const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: () {
+                Navigator.pop(c);
+                cambiarApodo(context);
+              },
+              icon: const Icon(Icons.edit, size: 18),
+              label: Text('Cambiar mi nombre (${Db.miNombre})'),
+            ),
+            const SizedBox(height: 8),
             OutlinedButton(
               onPressed: () {
                 Navigator.pop(c);
